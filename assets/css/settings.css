@@ -1,0 +1,25 @@
+/*----------> fonts start <----------*/
+
+@font-face {
+    font-family: 'iranyekan';
+    src: url(../font/iranyekan/IRANYekanWeb.eot);
+    src: url(../font/iranyekan/IRANYekanWeb.ttf);
+    src: url(../font/iranyekan/IRANYekanWeb.woff);
+    src: url(../font/iranyekan/IRANYekanWeb.woff2);
+}
+
+@font-face {
+    font-family: iransans;
+    src: url(../font/iransans/IRANSansWeb-Light.eot);
+    src: url(../font/iransans/IRANSansWeb-Light.ttf);
+    src: url(../font/iransans/IRANSansWeb-Light.woff);
+    src: url(../font/iransans/IRANSansWeb-Light.woff2);
+}
+@font-face {
+    font-family: taha;
+    src: url(../font/taha/Tanha-FD.eot);
+    src: url(../font/taha/Tanha-FD.ttf);
+    src: url(../font/taha/Tanha-FD.woff);
+    src: url(../font/taha/Tanha-FD.woff2);
+
+}

@@ -1,0 +1,34 @@
+{
+  "name": "digikala",
+  "version": "1.0.0",
+  "description": "online-shopping-website",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "shopping",
+    "online",
+    "digikala",
+    "website",
+    "e-commerce",
+    "online-shopping",
+    "online-shopping-website",
+    "online-shopping-website-digikala",
+    "online-shopping-website-digikala.com",
+    "online-shopping-website-digikala.com.ir",
+    "online-shopping-website-digikala.ir",
+    "online-shopping-website-digikala.com.ir",
+    "online-shopping-website-digikala.ir",
+    "online-shopping-website-digikala.ir",
+    "online-shopping-website-digikala.ir.com"
+  ],
+  "author": "Mehran Hatami",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.1.18",
+    "swiper": "^12.0.3",
+    "tailwindcss": "^4.1.18"
+  }
+}

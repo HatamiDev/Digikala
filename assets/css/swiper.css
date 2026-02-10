@@ -1,0 +1,525 @@
+/* Swiper1 Container */
+.swiper1 {
+  width: 70%;
+  height: 200px;
+  margin: 60px auto 0; 
+  position: relative;
+  overflow: hidden; 
+  margin-bottom: -30px;
+}
+
+/* اسلایدها */
+.swiper1 .swiper-slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; 
+  align-items: center;
+  padding-top: 20px; 
+  box-sizing: border-box;
+  cursor: pointer; 
+}
+
+/* استایل عکس‌ها */
+.swiper1 .swiper-slide img {
+  width: 90px;
+  height: 90px;
+  min-width: 90px; 
+  min-height: 90px;
+  object-fit: cover;
+  border: #904A9D solid 2px;
+  padding: 3px;
+  border-radius: 50%;
+  background-color: #fff;
+}
+
+/* استایل متن کپشن */
+.swiper1 .slide-caption {
+  font-family: "iranyekan", Tahoma, sans-serif;
+  margin-top: 12px;
+  font-size: 12px;
+  color: #333;
+  text-align: center;
+  line-height: 1.4;
+  height: 40px; 
+  overflow: hidden;
+  display: -webkit-box;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* دکمه‌های ناوبری */
+.dk-next,
+.dk-prev {
+  width: 38px;
+  height: 38px;
+  background: #fff;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+/* فلش‌های داخل دکمه */
+.dk-next::after,
+.dk-prev::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid #333;
+  border-right: 2px solid #333;
+  display: block;
+}
+
+.dk-next::after {
+  transform: rotate(45deg);
+}
+
+.dk-prev::after {
+  transform: rotate(-135deg);
+}
+
+/* موقعیت دقیق دکمه‌ها */
+.dk-next { right: 10px; }
+.dk-prev { left: 10px; }
+
+/* مدیریت جهت در حالت RTL */
+html[dir="rtl"] .dk-next {
+  left: 10px;
+  right: auto;
+  transform: translateY(-50%) rotate(180deg);
+}
+
+html[dir="rtl"] .dk-prev {
+  right: 10px;
+  left: auto;
+  transform: translateY(-50%) rotate(180deg);
+}
+
+/* مخفی‌سازی دکمه‌ها در ابتدا/انتها */
+.dk-prev.swiper-button-disabled,
+.dk-next.swiper-button-disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.story-overlay {
+  display: none; 
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 10000;
+  justify-content: center;
+  align-items: center;
+}
+
+.story-content {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  height: 85vh;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #000;
+}
+
+#storyVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.close-story {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  color: #fff;
+  font-size: 35px;
+  cursor: pointer;
+  z-index: 11;
+  line-height: 1;
+}
+
+.story-footer {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  background: #fff;
+  padding: 10px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.story-footer img {
+  width: 45px;
+  height: 45px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.story-footer div {
+  display: flex;
+  flex-direction: column;
+}
+
+.story-footer p {
+  margin: 0;
+  font-family: "iranyekan", Tahoma, sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+  color: #333;
+}
+
+.story-footer span {
+  font-family: "iranyekan", Tahoma, sans-serif;
+  font-size: 11px;
+  color: #ef394e;
+  margin-top: 4px;
+}
+
+
+
+
+/* Swiper2 */
+.mySwiper {
+  width: 100%;
+  height: 400px;
+  position: relative;
+
+  img {
+    width: 100%;
+  }
+
+  /* دکمه‌های ناوبری کنار هم */
+  .dk-nav2 {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    display: flex;
+    gap: 10px;
+    z-index: 20;
+  }
+
+  /* دکمه‌ها – در حالت عادی مخفی */
+  .dk-next2,
+  .dk-prev2 {
+    width: 40px;
+    height: 40px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  /* فلش‌ها */
+  .dk-next2::after,
+  .dk-prev2::after {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-top: 2px solid #333;
+    border-right: 2px solid #333;
+    display: block;
+  }
+
+  .dk-next2::after {
+    transform: rotate(-135deg);
+  }
+
+  .dk-prev2::after {
+    transform: rotate(45deg);
+  }
+
+  /* نمایش دکمه‌ها وقتی موس روی اسلایدر میره */
+  &:hover .dk-next2,
+  &:hover .dk-prev2 {
+    opacity: 1;
+  }
+
+  /* pagination */
+  .swiper-pagination {
+    bottom: 20px !important;
+    text-align: center;
+  }
+
+  .swiper-pagination-bullet {
+    width: 5px;
+    height: 5px;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0.5;
+    margin: 0 3px !important;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+  }
+
+  .swiper-pagination-bullet-active {
+    width: 16px;
+    background: #fff;
+  }
+}
+
+/* RTL */
+html[dir="rtl"] .mySwiper .dk-nav2 {
+  right: 100px;
+  left: auto;
+  bottom: 50px;
+}
+
+
+/* Swiper3 */
+.swiper3 {
+  width: 70%;
+  height: 300px;
+  background-color: #D82F4E;
+  border-radius: 25px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* اسلاید اول  */
+.swiper-slide1 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-right: 20px;
+}
+
+.swiper-slide1 a {
+  text-decoration: none;
+  color: #fff;
+  font-size: 15px;
+  margin-top: 20px;
+  margin-right: 8px;
+}
+
+/* اسلایدهای معمولی */
+.swiper3 .swiper-slide {
+  background-color: #fff;
+  width: 100px;
+  height: 250px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.swiper3 .swiper-slide img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.swiper3 .slide-caption {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #444;
+  text-align: center;
+  background-color: white;
+  border-radius: 8px;
+  padding: 6px 12px;
+}
+
+/* دکمه‌های دیجی‌کالا */
+.dk3-prev,
+.dk3-next {
+  width: 40px;
+  height: 40px;
+  background: #fff;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* فلش‌ها */
+.dk3-prev::after,
+.dk3-next::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid #333;
+  border-right: 2px solid #333;
+  display: block;
+}
+
+.dk3-next::after {
+  transform: rotate(-135deg);
+}
+
+.dk3-prev::after {
+  transform: rotate(45deg);
+}
+
+/* موقعیت */
+.dk3-next {
+  right: 10px;
+}
+
+.dk3-prev {
+  left: 10px;
+}
+
+/* RTL */
+html[dir="rtl"] .dk3-next {
+  left: 10px;
+  right: auto;
+}
+
+html[dir="rtl"] .dk3-prev {
+  right: 10px;
+  left: auto;
+}
+
+/*مخفی‌سازی دکمه‌هاا */
+.dk3-prev.swiper-button-disabled,
+.dk3-next.swiper-button-disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+
+
+
+/* Swiper4 */
+.swiper4 {
+  width: 70%;
+  height: 223px;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.172);
+  position: relative;
+  overflow: hidden;
+
+}
+
+/* عنوان برندها */
+.titlebrands {
+padding-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.titlebrands h5 {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* اسلاید برندها */
+.swiper-slide4 {
+  width: 110px;
+  height: 110px;
+  background-color: #fff;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  transition: box-shadow 0.3s ease;
+  margin-top: 10px;
+
+}
+
+
+.swiper-slide4 img {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  justify-content: center;
+  align-items: center;
+  margin-right: 20px;
+}
+
+/* دکمه‌های ناوبری */
+.dk-prev4,
+.dk-next4 {
+  width: 40px;
+  height: 40px;
+  background: #fff;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* فلش‌ها */
+.dk-prev4::after,
+.dk-next4::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid #333;
+  border-right: 2px solid #333;
+  display: block;
+}
+
+.dk-next4::after {
+  transform: rotate(-135deg);
+}
+
+.dk-prev4::after {
+  transform: rotate(45deg);
+}
+
+/* موقعیت دکمه‌ها */
+.dk-next4 {
+  right: 10px;
+}
+
+.dk-prev4 {
+  left: 10px;
+}
+
+/* حالت RTL */
+html[dir="rtl"] .dk-next4 {
+  left: 10px;
+  right: auto;
+}
+
+html[dir="rtl"] .dk-prev4 {
+  right: 10px;
+  left: auto;
+}
+
+/* مخفی‌سازی دکمه‌های غیرفعال */
+.dk-prev4.swiper-button-disabled,
+.dk-next4.swiper-button-disabled {
+  opacity: 0;
+  pointer-events: none;
+}

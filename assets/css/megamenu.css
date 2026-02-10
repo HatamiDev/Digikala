@@ -1,0 +1,334 @@
+/* ریست اولیه */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  direction: rtl;
+  background-color: #FFFFFF;
+  font-family: 'iranyekan';
+  font-size: 12px;
+  text-align: right;
+  padding-top: 120px; 
+  overflow-x: hidden !important;
+  transition: all 0.2s ease-in-out;
+}
+
+/* لینک‌ها */
+a,
+a:hover {
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+/* عناصر عمومی */
+p {
+  margin-bottom: 0;
+}
+
+input,
+input:focus,
+button,
+button:focus {
+  border: 0;
+  outline: none;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* کانتینر  */
+.container {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* ناوبری + مگامنو    */
+.nav-wrapper {
+  position: relative;
+  background: #fff;
+  z-index: 99;
+  padding: 0 15px;
+  transition: all 0.2s ease-in-out;
+
+  > ul {
+    display: flex;
+    max-width: 1366px;
+    margin: auto;
+    padding: 0 15px;
+
+    > li {
+      margin-right: 20px;
+
+      > a {
+        display: flex;
+        align-items: center;
+        font-weight: 600;
+        color: #000;
+        line-height: 55px;
+
+        i {
+          font-size: 16px;
+          font-weight: bold;
+          margin-left: 5px;
+        }
+      }
+
+      &.category-list {
+        /* پنل پس‌زمینه مگامنو */
+        &::before {
+          content: '';
+          background: #fff;
+          box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+          min-width: 1100px;
+          min-height: 455px;
+          position: absolute;
+          top: 100%;
+          right: 0;
+          border-radius: 0 0 5px 5px;
+          display: none;
+          transition: all 0.2s ease-in-out;
+        }
+
+        &:hover::before {
+          display: block;
+        }
+
+        /* لیست دسته‌های اصلی */
+        > ul {
+          position: absolute;
+          background: #fff;
+          min-height: 455px;
+          right: 0;
+          width: 220px;
+          top: 100%;
+          border-left: 1px solid #e0e0e0;
+          display: none;
+
+          /* نمایش در هاور */
+          .nav-wrapper > ul > li.category-list:hover & {
+            display: block;
+          }
+
+          > li {
+            > a {
+              color: #000000; 
+              border-top: 1px solid transparent;
+              border-bottom: 1px solid transparent;
+              padding-right: 10px;
+              line-height: 45px;
+              font-weight: bold;
+            }
+
+            &.active {
+              > a {
+                color: #d90808;
+                background-color: #FFFFFF;
+                border-top: 1px solid #FFFFFF;
+                border-bottom: 1px solid #FFFFFF;
+              }
+
+              /* زیرمنوی فعال */
+              > ul {
+                display: flex;
+              }
+            }
+
+            /* زیرمنوهای مگامنو برای هر دسته */
+            > ul {
+              background: #fff;
+              position: absolute;
+              width: 870px;
+              height: 450px;
+              overflow: hidden;
+              top: 0;
+              right: 220px;
+              padding: 0 15px;
+              margin-right: 1px;
+              display: none;
+
+              > li {
+                padding: 0 10px;
+
+                > a {
+                  color: #010000;
+                  display: flex;
+                  align-items: center;
+                  font-weight: bold;
+                  line-height: 35px;
+                  white-space: normal;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+
+                  &:hover {
+                    color: #ff0000;
+                    padding-right: 5px;
+                  }
+
+                  &::after {
+                    content: "\f104";
+                    font-family: "Font Awesome 5 Pro";
+                    position: relative;
+                    left: -3px;
+                    top: 0;
+                  }
+                }
+
+                /* آیتم‌های سطح سوم */
+                > ul {
+                  li {
+                    a {
+                      color: #a6a6a6;
+                      font-size: 13px;
+                      line-height: 27px;
+                    }
+                  }
+                }
+
+                /* تصویر اختصاصی لیست آیتم‌ها */
+                .list-item-image {
+                  &:hover {
+                    padding-right: 0;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+/* ================================
+   📌 1) Extra Small — موبایل کوچک
+   max-width: 576px
+================================ */
+@media (max-width: 576px) {
+
+  .nav-wrapper > ul {
+    flex-wrap: wrap;
+  }
+
+  .nav-wrapper > ul > li {
+    margin-right: 10px;
+  }
+
+  .nav-wrapper > ul > li > a {
+    font-size: 11px;
+    line-height: 40px;
+  }
+
+  /* مگامنو در موبایل غیرفعال */
+  .nav-wrapper .category-list > ul,
+  .nav-wrapper .category-list::before {
+    display: none !important;
+  }
+}
+
+
+/* ================================
+   📌 2) Small — موبایل بزرگ
+   576px تا 768px
+================================ */
+@media (min-width: 576px) and (max-width: 768px) {
+
+  .nav-wrapper > ul {
+    flex-wrap: wrap;
+  }
+
+  .nav-wrapper > ul > li > a {
+    font-size: 12px;
+    line-height: 45px;
+  }
+
+  /* مگامنو همچنان غیرفعال */
+  .nav-wrapper .category-list > ul,
+  .nav-wrapper .category-list::before {
+    display: none !important;
+  }
+}
+
+
+/* ================================
+   📌 3) Medium — تبلت
+   768px تا 992px
+================================ */
+@media (min-width: 768px) and (max-width: 992px) {
+
+  .nav-wrapper > ul > li > a {
+    font-size: 13px;
+  }
+
+  /* مگامنو غیرفعال در تبلت */
+  .nav-wrapper .category-list > ul,
+  .nav-wrapper .category-list::before {
+    display: none !important;
+  }
+}
+
+
+/* ================================
+   📌 4) Large — لپ‌تاپ کوچک
+   992px تا 1200px
+================================ */
+@media (min-width: 992px) and (max-width: 1200px) {
+
+  /* فعال شدن مگامنو */
+  .nav-wrapper .category-list::before {
+    min-width: 900px;
+  }
+
+  .nav-wrapper .category-list > ul {
+    width: 200px;
+  }
+
+  .nav-wrapper .category-list > ul > li > ul {
+    width: 700px;
+  }
+
+  .nav-wrapper > ul > li > a {
+    font-size: 13px;
+  }
+}
+
+
+/* ================================
+   📌 5) Extra Large — مانیتور معمولی
+   1200px تا 1400px
+================================ */
+@media (min-width: 1200px) and (max-width: 1400px) {
+
+  .nav-wrapper .category-list::before {
+    min-width: 1050px;
+  }
+
+  .nav-wrapper .category-list > ul {
+    width: 220px;
+  }
+
+  .nav-wrapper .category-list > ul > li > ul {
+    width: 820px;
+  }
+}
+
+
+/* ================================
+   📌 6) Extra Extra Large — مانیتورهای بزرگ
+   1400px به بالا
+================================ */
+@media (min-width: 1400px) {
+
+  .nav-wrapper .category-list::before {
+    min-width: 1200px;
+  }
+
+  .nav-wrapper .category-list > ul > li > ul {
+    width: 900px;
+  }
+}

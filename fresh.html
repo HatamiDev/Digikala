@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digikala</title>
+    <link rel="icon" type="image/x-icon" href="./assets/image/footerlogo2.ico">
+    
+    <!-- Google Fonts: Vazirmatn for Persian -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./assets/css/fresh.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#00AC69', // Bright Green
+                        secondary: '#008D57', // Dark Green
+                    },
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans overflow-x-hidden">
+
+    <!-- Web Components -->
+    <custom-navbar></custom-navbar>
+
+    <!-- Main Content -->
+    <main class="w-full max-w-[1600px] mx-auto min-h-screen pb-10">
+        
+        <!-- Hero Section -->
+        <section class="w-full bg-primary text-white pt-6 pb-12 rounded-b-[40px] shadow-lg mb-8 relative overflow-hidden">
+            <!-- Decorative Background Elements -->
+            <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+                <div class="absolute -top-20 -left-20 w-64 h-64 bg-white rounded-full blur-3xl"></div>
+                <div class="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
+            </div>
+
+            <div class="container mx-auto px-4 relative z-10">
+                <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
+                    <div class="text-center md:text-right">
+                        <h2 class="text-2xl md:text-3xl font-bold">به سبز فرش خوش آمدید</h2>
+                        <p class="text-green-100 text-sm mt-1">تازه‌ترین محصولات را درب منزل تحویل بگیرید</p>
+                    </div>
+                    <a href="#offers" class="bg-white text-primary px-6 py-2 rounded-full font-bold shadow-md hover:bg-gray-100 transition flex items-center gap-2">
+                        مشاهده پیشنهادات
+                        <i data-feather="arrow-left" class="w-4 h-4 rtl-icon-flip"></i>
+                    </a>
+                </div>
+
+                <!-- Categories Horizontal Scroll -->
+                <div class="relative">
+                    <div id="category-scroll" class="flex gap-6 overflow-x-auto pb-6 pt-2 px-2 scrollbar-hide snap-x">
+                        <!-- Categories injected via JS -->
+                    </div>
+                    <!-- Fade Gradients for Scroll Hint -->
+                    <div class="absolute top-0 right-0 h-full w-12 bg-gradient-to-l from-primary to-transparent pointer-events-none"></div>
+                    <div class="absolute top-0 left-0 h-full w-12 bg-gradient-to-r from-primary to-transparent pointer-events-none"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Promotional Section -->
+        <section id="offers" class="container mx-auto px-4 mb-12">
+            <div class="bg-secondary rounded-[32px] p-6 md:p-8 relative overflow-hidden">
+                <!-- Section Header -->
+                <div class="flex justify-between items-end mb-6 border-b border-green-600/30 pb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-yellow-400 p-2 rounded-lg shadow-md">
+                            <i data-feather="zap" class="text-yellow-900 w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-white text-2xl font-bold">پیشنهادهای شگفت‌انگیز</h2>
+                            <p class="text-green-200 text-sm">تا ۵۰٪ تخفیف روی محصولات منتخب</p>
+                        </div>
+                    </div>
+                    <!-- Timer (Mockup) -->
+                    <div class="hidden md:flex gap-2 text-white font-mono text-lg font-bold bg-green-800/50 px-4 py-2 rounded-lg">
+                        <span>۰۵</span>:<span>۴۲</span>:<span>۱۲</span>
+                    </div>
+                </div>
+
+                <!-- Product Grid -->
+                <div id="products-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6">
+                    <!-- Products injected via JS -->
+                </div>
+                
+                <div class="mt-6 text-center">
+                    <button class="text-white border-2 border-white/30 hover:bg-white/10 rounded-full px-8 py-2 transition">
+                        مشاهده همه تخفیف‌ها
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Supermarket Banner Ad -->
+        <section class="container mx-auto px-4 mb-12">
+            <div class="w-full h-48 md:h-64 rounded-[32px] relative overflow-hidden group">
+                <img src="http://static.photos/vegetables/1200x630/88" alt="Supermarket Ad" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-l from-black/60 to-transparent flex flex-col justify-center px-8 md:px-16">
+                    <span class="bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full w-fit mb-3">ویژه این هفته</span>
+                    <h3 class="text-white text-2xl md:text-4xl font-black mb-2">میوه‌های تازه و ارگانیک</h3>
+                    <p class="text-gray-200 text-sm md:text-base max-w-md mb-4">بهترین کیفیت میوه‌ها را مستقیم از باغدار تهیه کنید و تفاوت طعم واقعی را تجربه نمایید.</p>
+                    <button class="bg-white text-gray-900 font-bold w-fit px-6 py-3 rounded-xl hover:bg-gray-100 transition shadow-lg">
+                        خرید میوه
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <custom-footer></custom-footer>
+
+    <!-- Components Scripts -->
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+    
+    <!-- Main Script -->
+    <script src="./assets/js/fresh.js"></script>
+    <script>feather.replace();</script>
+</body>
+</html>

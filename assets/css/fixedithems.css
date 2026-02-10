@@ -1,0 +1,49 @@
+.support {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  bottom: 50px;
+  right: 50px;
+  z-index: 9999;
+  width: 48px;
+  height: 48px;
+  background-color: #EF4056;
+  border-radius: 50%;
+  cursor: pointer;
+
+  svg {
+    color: #FFFFFF;
+    background-color: #EF4056;
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.suppermarket {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  bottom: 50px;
+  left: 50px;
+  z-index: 9999;
+  width: 130px;
+  height: 52px;
+  background-color: #029a49;
+  border-radius: 50px;
+  cursor: pointer;
+
+  a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold; 
+    font-size: bolder;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "iranyekan";
+    gap: 8px;
+  }
+}
